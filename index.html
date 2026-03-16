@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Gravity Miner</title>
+    <meta
+      name="description"
+      content="重力圏をすり抜けて結晶を回収する、スマホ対応の HTML5 アクションゲーム。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hud">
+        <div class="brand">
+          <p class="eyebrow">HTML Arcade</p>
+          <h1>Gravity Miner</h1>
+        </div>
+        <div class="stats">
+          <div class="stat-card">
+            <span class="stat-label">Score</span>
+            <strong id="scoreValue">0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Health</span>
+            <strong id="healthValue">100</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Fuel</span>
+            <strong id="fuelValue">100</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Pulse</span>
+            <strong id="pulseValue">100</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Wave</span>
+            <strong id="waveValue">1</strong>
+          </div>
+        </div>
+      </header>
+
+      <main class="game-panel">
+        <aside class="info-panel">
+          <div class="panel-block">
+            <p class="panel-title">Mission</p>
+            <p>
+              惑星の重力に流されながら結晶を回収し、追跡ドローンをかわしてできるだけ長く生き残ってください。
+            </p>
+          </div>
+          <div class="panel-block">
+            <p class="panel-title">Controls</p>
+            <p>PC: `WASD / 矢印` で移動、`Space` で Pulse、`Shift` で Brake</p>
+            <p>スマホ: 左ジョイスティックで移動、右ボタンで Pulse / Brake</p>
+          </div>
+          <div class="panel-block panel-actions">
+            <button id="startButton" class="primary-button" type="button">Start Mission</button>
+            <button id="restartButton" class="secondary-button" type="button">Restart</button>
+          </div>
+          <div class="panel-block">
+            <p class="panel-title">Status</p>
+            <p id="statusText">Start Mission を押すとゲーム開始です。</p>
+          </div>
+        </aside>
+
+        <section class="viewport-shell">
+          <canvas id="gameCanvas" aria-label="Gravity Miner game area"></canvas>
+
+          <div class="overlay-card" id="overlayCard">
+            <p class="overlay-kicker">Gravity Wells Active</p>
+            <h2>結晶を拾って、生き残る</h2>
+            <p>
+              推進剤には限りがあります。重力をうまく使って軌道を曲げ、危なくなったら Pulse で押し返してください。
+            </p>
+            <button id="overlayStartButton" class="primary-button" type="button">Play</button>
+          </div>
+
+          <div class="mobile-controls" id="mobileControls">
+            <div class="joystick" id="joystickArea">
+              <div class="joystick-base"></div>
+              <div class="joystick-knob" id="joystickKnob"></div>
+            </div>
+            <div class="action-buttons">
+              <button id="pulseButton" class="action-button pulse-button" type="button">Pulse</button>
+              <button id="brakeButton" class="action-button brake-button" type="button">Brake</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
